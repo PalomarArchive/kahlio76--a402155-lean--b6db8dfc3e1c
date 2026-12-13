@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA402155.opposite_landing_counts",
+    "OeisA402155.sign_balance",
+    "OeisA402155.first_appearance",
+    "OeisA402155.tail_comparison"
+  ],
+  "definition_names": [
+    "OeisA402155.Site",
+    "OeisA402155.move",
+    "OeisA402155.simulate",
+    "OeisA402155.landings",
+    "OeisA402155.a"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

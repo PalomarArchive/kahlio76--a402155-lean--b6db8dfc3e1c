@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Opposite landings of a rotor walk (OEIS A402155)"
+  description: >-
+    Walkers released one at a time from (0,1) follow rotor arrows on the upper
+    half-plane, each arrow turning a quarter turn counterclockwise after use,
+    and stop on the horizontal axis. This formalization proves Alper Ferudun's
+    first three counting conjectures for OEIS A402155: the numbers of landings
+    at m and at -m differ by at most one, negative landings never outnumber
+    positive ones, and every positive integer appears before its negative. It
+    also proves a tail inequality comparing landings at or beyond k and -k,
+    and that the simulation always finishes within 2N^2 steps.
+  authors:
+    - "Yuvan (kahlio76)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuvan (kahlio76)"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C81", "37B15"]
+
+sources:
+  - title: "First proof of Ferudun's counting conjectures 1-3 for OEIS A402155"
+    type: original-proof
+    relationship: other
+  - title: "A402155: landing points of walks guided by turning arrows"
+    authors:
+      - "Alper Ferudun"
+    id: "https://oeis.org/A402155"
+    type: "web post"
+    location: "https://oeis.org/A402155"
+    relationship: background
+    note: "States the conjectures proved here. The row bound follows Sections 2.7 and 4.2 of the accompanying notes, https://oeis.org/A402155/a402155.txt."
+    author_endorsement: not-contacted
+  - title: "Formal Conjectures: OEIS/402155.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/OEIS/402155.lean"
+    type: formalization
+    relationship: background
+    note: "The definitions and the statement of opposite_landing_counts are copied verbatim from this file."
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Challenge.lean states conjecture 1 exactly as in formal-conjectures
+    (opposite_landing_counts), conjecture 2 (sign_balance), conjecture 3
+    (first_appearance), and the stronger tail_comparison. Solution.lean also
+    proves a bound on the net flux through every row of a completed history
+    (completed_row_bound), which is not part of the compared statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "n/a"
+      tool_setup: "An AI coding agent wrote most of the mathematics and the Lean proof; the author directed it and checked the results."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: "Agent-written proof, directed and checked by the author. Ported from Lean 4.33.1 to 4.35.0-rc2 with one small tactic change."
+
+fidelity:
+  divergences: >-
+    None known. The finite simulation with a 2N^2 step budget is the
+    formal-conjectures encoding; each theorem asserts that the simulation
+    completes and that the landings satisfy the conjectured property.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "Statements checked against the formal-conjectures file and the OEIS entry. The proof builds with no sorry and only the standard axioms."
+
+alignment:
+  namespace: "OeisA402155"
+  statements:
+    - source: "Ferudun, conjecture 1 (A402155)"
+      lean: "OeisA402155.opposite_landing_counts"
+      module: "Challenge"
+      status: proved
+      note: "Identical to the formal-conjectures statement."
+    - source: "Ferudun, conjecture 2 (A402155)"
+      lean: "OeisA402155.sign_balance"
+      module: "Challenge"
+      status: proved
+      note: "Negative landings never outnumber positive landings."
+    - source: "Ferudun, conjecture 3 (A402155)"
+      lean: "OeisA402155.first_appearance"
+      module: "Challenge"
+      status: proved
+      note: "Each positive k appears, and appears strictly before -k."
+    - source: "Tail inequality (new)"
+      lean: "OeisA402155.tail_comparison"
+      module: "Challenge"
+      status: proved
+      note: "Strengthens conjecture 2 to every threshold k."
+
+acknowledgements: "Mathlib; Alper Ferudun for the problem and notes; the Formal Conjectures project for the statement."
